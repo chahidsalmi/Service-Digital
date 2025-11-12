@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SERVICE DIGITAL | خدمات رقمية احترافية</title>
+    <meta name="description" content="SERVICE DIGITAL – خدمات رقمية احترافية: المونتاج، تصميم الجرافيك، تحرير الإعلانات، الصور المصغرة، الشعارات، البرمجة، وخدمات أخرى. تواصل معنا عبر البريد، واتساب، إنستغرام وفيسبوك." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --black: #0b0b0b; /* أسود أساسي */
+        --black-2: #121212; /* أسود غامق لطبقات */
+        --white: #ffffff; /* أبيض للنص والخلفيات */
+        --white-2: #f5f5f5;
+        --green: #16a34a; /* أخضر أساسي (20%) */
+        --green-2: #22c55e; /* أخضر أفتح لتمرير */
+        --shadow: rgba(0,0,0,0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: 'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background-color: var(--black);
+        color: var(--white);
+        line-height: 1.7;
+      }
+
+      a { color: var(--white); text-decoration: none; }
+      a:hover, a:focus { color: var(--green-2); text-decoration: underline; }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      /* شريط التنقل */
+      header.navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(11,11,11,0.75);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: var(--white);
+      }
+      .brand .accent { color: var(--green); }
+      nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+      nav a { opacity: 0.9; transition: opacity 180ms ease, color 180ms ease; }
+      nav a:hover { opacity: 1; color: var(--green-2); }
+
+      .primary-btn {
+        background: var(--green);
+        color: var(--white);
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+      .primary-btn:hover { background: var(--green-2); transform: translateY(-1px); box-shadow: 0 6px 16px var(--shadow); }
+      .primary-btn:active { transform: translateY(0); }
+
+      /* الهيدر بصورة ليلية لذئب أعلى التلة مع اكتمال القمر */
+      .hero {
+        position: relative;
+        min-height: 68vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        overflow: hidden;
+        background-color: var(--black-2);
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1602172695131-1ef768c09c83?q=80&w=1600&auto=format&fit=crop');
+        background-size: cover; background-position: center;
+        filter: brightness(0.65) contrast(1.05) saturate(1.1);
+        transform: scale(1.02);
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.08), rgba(0,0,0,0.6) 60%),
+                    linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.1));
+      }
+      .hero-content { position: relative; z-index: 1; padding: 32px 16px; }
+      .hero h1 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 12px; }
+      .hero p { max-width: 820px; margin: 0 auto 18px; opacity: 0.9; }
+      .hero .cta { display: inline-flex; gap: 10px; align-items: center; }
+
+      /* قسم الخدمات */
+      section#services { padding: 48px 0; background: #0e0e0e; }
+      .section-title { font-size: 26px; margin: 0 0 18px; }
+      .section-sub { opacity: 0.85; margin-bottom: 24px; }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--white);
+        color: #111;
+        border-radius: 14px;
+        box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+        padding: 18px;
+        display: flex; flex-direction: column; gap: 10px;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+      .card:hover { transform: translateY(-3px); box-shadow: 0 16px 28px rgba(0,0,0,0.35); }
+      .card h3 { margin: 0; font-size: 18px; }
+      .card p { margin: 0; opacity: 0.85; }
+      .card .actions { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+      .order-btn { background: var(--green); color: var(--white); border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+      .order-btn:hover { background: var(--green-2); }
+      .link-like { color: #0a7e3a; font-weight: 600; }
+      .link-like:hover { color: #086d33; text-decoration: underline; }
+
+      /* نموذج الطلب (منبثق) */
+      .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 2000; }
+      .modal { width: 100%; max-width: 640px; background: var(--white); color: #111; border-radius: 14px; box-shadow: 0 24px 48px rgba(0,0,0,0.45); overflow: hidden; }
+      .modal header { padding: 14px 16px; background: #0f172a; color: var(--white); display: flex; justify-content: space-between; align-items: center; }
+      .modal header h3 { margin: 0; font-size: 18px; }
+      .modal .close { background: transparent; border: none; color: var(--white); font-size: 20px; cursor: pointer; opacity: 0.9; }
+      .modal .close:hover { opacity: 1; }
+      .modal .body { padding: 16px; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      label { display: block; font-size: 13px; margin-bottom: 6px; color: #222; }
+      input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fafafa; font-family: inherit; font-size: 14px; }
+      textarea { min-height: 110px; resize: vertical; }
+      .modal .footer { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #f7fafc; }
+      .submit-btn { background: var(--green); color: var(--white); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+      .submit-btn:hover { background: var(--green-2); }
+
+      /* منبثق التقييم بعد 3 دقائق */
+      .rating-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 2100; }
+      .rating-modal { width: 100%; max-width: 520px; background: var(--white); color: #111; border-radius: 14px; box-shadow: 0 24px 48px rgba(0,0,0,0.45); overflow: hidden; }
+      .rating-modal header { padding: 14px 16px; background: #0f172a; color: var(--white); display: flex; justify-content: space-between; align-items: center; }
+      .stars { display: inline-flex; gap: 6px; font-size: 24px; cursor: pointer; }
+      .star { color: #e5e7eb; }
+      .star.active { color: #f59e0b; }
+      .rating-modal .body { padding: 16px; }
+      .rating-modal .footer { display: flex; gap: 8px; justify-content: flex-end; padding: 16px; background: #f7fafc; }
+      .ghost-btn { background: transparent; border: 1px solid #d1d5db; color: #111; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+
+      /* قسم التواصل */
+      section#contact { padding: 44px 0; background: #0b0b0b; border-top: 1px solid rgba(255,255,255,0.08); }
+      .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+      .contact-card { background: #111; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
+      .contact-card h4 { margin: 0 0 8px; }
+      .contact-card a { display: inline-block; margin-top: 6px; }
+
+      footer { padding: 22px 0; text-align: center; font-size: 13px; opacity: 0.8; border-top: 1px solid rgba(255,255,255,0.08); background: #0a0a0a; }
+
+      /* تحسينات استجابة */
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .nav-inner { flex-wrap: wrap; gap: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- شريط التنقل -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand" aria-label="SERVICE DIGITAL">
+          SERVICE <span class="accent">DIGITAL</span>
+        </div>
+        <nav aria-label="التنقل الرئيسي">
+          <ul>
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </nav>
+        <button class="primary-btn" onclick="document.getElementById('orderModalBackdrop').style.display='flex'">طلب خدمة</button>
+      </div>
+    </header>
+
+    <!-- الهيدر بصورة ليلية (ذئب أعلى التلة مع اكتمال القمر) -->
+    <section id="hero" class="hero" aria-label="هيدر بصري">
+      <div class="hero-content container">
+        <h1>خدمة رقمية احترافية تعكس تميّزكم</h1>
+        <p>
+          نقدم حلولاً متقنة في المونتاج، تصميم الجرافيك، تحرير الإعلانات، الصور المصغرة، الشعارات للشركات والمنصات، البرمجة، وغيرها.
+        </p>
+        <div class="cta">
+          <a href="#services" class="primary-btn">استكشف خدماتنا</a>
+          <a href="#contact" class="link-like">تواصل مباشرة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section id="services" class="container" aria-label="الخدمات">
+      <h2 class="section-title">خدماتنا</h2>
+      <p class="section-sub">مرّر على الأزرار والروابط لرؤية التأثيرات التفاعلية.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>المونتاج</h3>
+          <p>تحرير فيديو احترافي، مؤثرات، لوجو موشن، ومخرجات بجودة عالية.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="المونتاج">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>تصميم الجرافيك</h3>
+          <p>هويات بصرية، بوسترات، مواد سوشيال ميديا بتناسق لوني احترافي.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="تصميم الجرافيك">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>تحرير الإعلانات</h3>
+          <p>كتابة نصوص إعلانية جذابة، تحسين الرسائل، وبناء حملات فعّالة.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="تحرير الإعلانات">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>الصور المصغرة</h3>
+          <p>Thumbnails ملفتة لقنوات ومنصاتك لزيادة النقرات والمشاهدة.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="الصور المصغرة">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>الشعارات (لوغوهات)</h3>
+          <p>تصميم شعارات فريدة للشركات والمنصات الإلكترونية تعكس هوية العلامة.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="الشعارات">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>البرمجة</h3>
+          <p>مواقع وتطبيقات حسب الطلب، تكاملات، وأتمتة العمليات التجارية.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="البرمجة">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>خدمات أخرى</h3>
+          <p>أخبرنا باحتياجك وسنقترح الحل الأنسب لميزانيتك وهدفك.</p>
+          <div class="actions">
+            <button class="order-btn" data-service="خدمات أخرى">طلب الخدمة</button>
+            <a href="#contact" class="link-like">أسئلة؟ تواصل الآن</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- نموذج الطلب المنبثق -->
+    <div id="orderModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="طلب خدمة">
+      <div class="modal">
+        <header>
+          <h3>طلب خدمة</h3>
+          <button class="close" aria-label="إغلاق" onclick="closeOrderModal()">×</button>
+        </header>
+        <div class="body">
+          <form id="orderForm" class="form-grid">
+            <div class="full">
+              <label for="serviceInput">الخدمة المطلوبة</label>
+              <input id="serviceInput" name="service" type="text" readonly placeholder="اختر خدمة من القسم" />
+            </div>
+            <div>
+              <label for="nameInput">الاسم الكامل</label>
+              <input id="nameInput" name="name" type="text" required placeholder="اكتب اسمك" />
+            </div>
+            <div>
+              <label for="emailInput">البريد الإلكتروني</label>
+              <input id="emailInput" name="email" type="email" required placeholder="example@email.com" />
+            </div>
+            <div>
+              <label for="phoneInput">رقم الهاتف/واتساب</label>
+              <input id="phoneInput" name="phone" type="tel" required placeholder="212783836636" pattern="[0-9+ ]{6,}" />
+            </div>
+            <div>
+              <label for="methodSelect">طريقة الإرسال</label>
+              <select id="methodSelect" name="method">
+                <option value="whatsapp">واتساب</option>
+                <option value="email">البريد الإلكتروني</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="messageInput">رسالة توضيحية</label>
+              <textarea id="messageInput" name="message" placeholder="صف احتياجك، المدة المتوقعة، الميزانية إن وجدت"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="footer">
+          <small>لن نشارك معلوماتك. سيتم فتح التطبيق المناسب للإرسال.</small>
+          <button class="submit-btn" onclick="submitOrder()">إرسال الطلب</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة التقييم بعد 3 دقائق (تظهر مرة واحدة) -->
+    <div id="ratingBackdrop" class="rating-backdrop" role="dialog" aria-modal="true" aria-label="تقييم الخدمة">
+      <div class="rating-modal">
+        <header>
+          <h3>تقييم تجربتك معنا</h3>
+          <button class="close" aria-label="إغلاق" onclick="closeRating()">×</button>
+        </header>
+        <div class="body">
+          <p>نسعد بتقييمك لخدمتنا الرقمية. رأيك يساعدنا على التحسّن المستمر.</p>
+          <div id="stars" class="stars" aria-label="نجوم التقييم">
+            <span class="star" data-v="1">★</span>
+            <span class="star" data-v="2">★</span>
+            <span class="star" data-v="3">★</span>
+            <span class="star" data-v="4">★</span>
+            <span class="star" data-v="5">★</span>
+          </div>
+          <div style="margin-top:12px">
+            <label for="ratingNote">رسالة (اختياري)</label>
+            <textarea id="ratingNote" placeholder="اكتب ملاحظاتك هنا"></textarea>
+          </div>
+        </div>
+        <div class="footer">
+          <button class="ghost-btn" onclick="closeRating()">لاحقاً</button>
+          <button class="submit-btn" onclick="submitRating()">إرسال التقييم</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- التواصل -->
+    <section id="contact" aria-label="طرق التواصل">
+      <div class="container">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>البريد الإلكتروني</h4>
+            <div>Servicedigital332@Email.com</div>
+            <a href="mailto:Servicedigital332@Email.com" class="link-like">إرسال بريد</a>
+          </div>
+          <div class="contact-card">
+            <h4>واتساب</h4>
+            <div>+212 783836636</div>
+            <a href="https://wa.me/212783836636" target="_blank" rel="noopener" class="link-like">مراسلة واتساب</a>
+          </div>
+          <div class="contact-card">
+            <h4>إنستغرام</h4>
+            <a href="https://www.instagram.com/digital_service20?igsh=NTI2MjM5YTlpbGMw" target="_blank" rel="noopener" class="link-like">@digital_service20</a>
+          </div>
+          <div class="contact-card">
+            <h4>فيسبوك</h4>
+            <a href="https://www.facebook.com/profile.php?id=61582289220623" target="_blank" rel="noopener" class="link-like">الملف الشخصي</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        © SERVICE DIGITAL — جميع الحقوق محفوظة.
+      </div>
+    </footer>
+
+    <script>
+      // فتح/إغلاق نموذج الطلب
+      function closeOrderModal() {
+        document.getElementById('orderModalBackdrop').style.display = 'none';
+      }
+      function openOrderModal(serviceName) {
+        const backdrop = document.getElementById('orderModalBackdrop');
+        const serviceInput = document.getElementById('serviceInput');
+        serviceInput.value = serviceName || '';
+        backdrop.style.display = 'flex';
+      }
+      // أزرار طلب الخدمة في البطاقات
+      document.querySelectorAll('.order-btn').forEach(btn => {
+        btn.addEventListener('click', () => openOrderModal(btn.dataset.service));
+      });
+
+      // إرسال الطلب عبر البريد أو واتساب
+      function submitOrder() {
+        const service = document.getElementById('serviceInput').value.trim();
+        const name = document.getElementById('nameInput').value.trim();
+        const email = document.getElementById('emailInput').value.trim();
+        const phone = document.getElementById('phoneInput').value.trim();
+        const method = document.getElementById('methodSelect').value;
+        const message = document.getElementById('messageInput').value.trim();
+
+        if (!name || !email || !phone) {
+          alert('يرجى تعبئة الاسم والبريد ورقم الهاتف.');
+          return;
+        }
+
+        const subject = encodeURIComponent('طلب خدمة - ' + (service || 'غير محدد'));
+        const body = encodeURIComponent(
+          `الخدمة: ${service}\nالاسم: ${name}\nالبريد: ${email}\nالهاتف/واتساب: ${phone}\n\nالرسالة:\n${message}`
+        );
+
+        if (method === 'email') {
+          const mailto = `mailto:Servicedigital332@Email.com?subject=${subject}&body=${body}`;
+          window.location.href = mailto;
+        } else {
+          // واتساب يتطلب رقم بدون علامات ومسافات
+          const waNumber = '212783836636';
+          const waText = encodeURIComponent(`طلب خدمة من ${name}\n${decodeURIComponent(body)}`);
+          const waLink = `https://wa.me/${waNumber}?text=${waText}`;
+          window.open(waLink, '_blank');
+        }
+
+        closeOrderModal();
+        alert('تم تجهيز الطلب وسيتم فتح التطبيق المختار للإرسال.');
+      }
+
+      // منبثق التقييم بعد 3 دقائق، مرة واحدة فقط
+      const RATING_KEY = 'SERVICE_DIGITAL_ratingShown';
+      function showRatingOnceAfterDelay() {
+        try {
+          const already = localStorage.getItem(RATING_KEY);
+          if (already) return; // لا تظهر مرة أخرى
+        } catch (e) {}
+
+        setTimeout(() => {
+          try {
+            const already = localStorage.getItem(RATING_KEY);
+            if (already) return;
+          } catch (e) {}
+          document.getElementById('ratingBackdrop').style.display = 'flex';
+        }, 180000); // 3 دقائق = 180000 مللي ثانية
+      }
+      showRatingOnceAfterDelay();
+
+      function closeRating() {
+        document.getElementById('ratingBackdrop').style.display = 'none';
+        try { localStorage.setItem(RATING_KEY, '1'); } catch (e) {}
+      }
+
+      // تفعيل النجوم
+      const starsContainer = document.getElementById('stars');
+      let currentRating = 0;
+      starsContainer.querySelectorAll('.star').forEach(star => {
+        star.addEventListener('mouseenter', () => highlightStars(+star.dataset.v));
+        star.addEventListener('mouseleave', () => highlightStars(currentRating));
+        star.addEventListener('click', () => { currentRating = +star.dataset.v; highlightStars(currentRating); });
+      });
+      function highlightStars(n) {
+        starsContainer.querySelectorAll('.star').forEach(star => {
+          star.classList.toggle('active', +star.dataset.v <= n);
+        });
+      }
+
+      function submitRating() {
+        const note = document.getElementById('ratingNote').value.trim();
+        // إرسال مبدئي (يمكن ربطه بباك إند لاحقاً). الآن نفتح واتساب بملاحظة إن وجدت.
+        const waNumber = '212783836636';
+        const waText = encodeURIComponent(`تقييم: ${currentRating} نجوم\nملاحظة: ${note}`);
+        const waLink = `https://wa.me/${waNumber}?text=${waText}`;
+        window.open(waLink, '_blank');
+        closeRating();
+        alert('شكراً لتقييمك! تم فتح واتساب لإرسال رأيك.');
+      }
+    </script>
+  </body>
+</html>
